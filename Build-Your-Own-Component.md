@@ -1,4 +1,4 @@
-Learn about the _[Headless Core](https://github.com/elastic/search-ui/wiki/Headless-Core)_ concepts first!
+**Learn about the [Headless Core](https://github.com/elastic/search-ui/wiki/Headless-Core) concepts first!**
 
 We provide a variety of out of the box. 
 
