@@ -44,7 +44,7 @@ It looks like this:
 </SearchProvider>
 ```
 
-If you are familiar with Redux or [formik](https://github.com/jaredpalmer/formik), these follow the same pattern as State and Actions in Redux.
+If you are familiar with Redux or [formik](https://github.com/jaredpalmer/formik), it's the same State and Actions pattern.
 
 All the default [Components](#components) work with the Context directly. This means there are plenty of good examples in the source code!
 
