@@ -48,7 +48,7 @@ If you are familiar with Redux or [formik](https://github.com/jaredpalmer/formik
 
 All the default [Components](#components) work with the Context directly. This means there are plenty of good examples in the source code!
 
-#### SearchProvider
+### SearchProvider
 
 The `SearchProvider` is a top-level Component which is essentially a wrapper around the core.
 
@@ -61,7 +61,7 @@ Params:
 | config   | Object   | See the [Configuration Options](#config) section.                                                                                                                                                                                              |
 | children | function | A render prop function that accepts the [Context](#context) as a parameter. <br/><br/>`(context) => return <div />` |
 
-#### Context
+### Context
 
 The "Context" is a flattened object containing, as keys, all [State](#state) and [Actions](#actions).
 
@@ -82,7 +82,7 @@ ex.
 }
 ```
 
-#### Actions
+### Actions
 
 | method              | params                                                                                                                                                                                     | return | description                                                                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | -------------------------------------------------------------------------- |
@@ -97,7 +97,7 @@ ex.
 | `setSort`           | `sortField` String - field to sort on<br/>`sortDirection` String - "asc" or "desc"                                                                                                         |        |                                                                            |
 | `trackClickThrough` | `documentId` String - The document ID associated with the result that was clicked<br/>`tag` - Array[String] Optional tags which can be used to categorize this click event                 |        | Report a clickthrough event, which is when a user clicks on a result link. |
 
-#### State
+### State
 
 State can be divided up into two types.
 
@@ -105,9 +105,9 @@ State can be divided up into two types.
 2. Result State - Result State is updated AFTER a response is received.
 3. Application State - The general state.
 
-For this reason, there are often two versions of state. For instance, `searchTerm` and `resultSearchTerm`. This can be relevant in the UI, where you might not want the search term on the page to change until AFTER a response is received, so you'd use the `resultSearchTerm` state.
+For this reason, there are often multiple versions of state. For instance, `searchTerm` and `resultSearchTerm`. This can be relevant in the UI, where you might not want the search term on the page to change until AFTER a response is received, so you'd use the `resultSearchTerm` state.
 
-##### 1. Request State
+#### 1. Request State
 
 Reflects the state of the most recent request. 
 
@@ -129,7 +129,7 @@ state can be set by:
 | `sortDirection`  | String ["asc" \| "desc"]               | optional  | Direction to sort                      |
 | `sortField`      | String                                 | optional  | Name of field to sort on               |
 
-##### 2. Response State
+#### 2. Response State
 
 Response State is updated AFTER an API response is received. 
 
@@ -145,7 +145,7 @@ It is updated indirectly by invoking an action which results in a new API reques
 | `resultSearchTerm` | String                                 | As opposed the the `searchTerm` state, which is tied to the current search parameter, this is tied to the searchTerm for the current results. There will be a period of time in between when a request is started and finishes where the two pieces of state will differ. |
 | `totalResults`     | Integer                                | Total number of results found for the current query                                                                                                                                                                                                                       |
 
-##### 3. Application State
+#### 3. Application State
 
 Application state is the general application state.
 
