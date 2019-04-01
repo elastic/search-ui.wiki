@@ -1,24 +1,29 @@
-The Connectors section of the Basic Usage guide explains what exactly
-a Connector is and lists our out-of-the-box Connectors.
+Search UI has three Connectors in beta:
 
-It is also possible to create your own Connector if you don't see your service in the list above.
-Connectors just need to implement a common interface that Search UI understands.
+1. **Elastic App Search**: [search-ui-app-search-connector](https://github.com/elastic/search-ui/tree/master/packages/search-ui-app-search-connector)
+2. **Elastic Site Search**: [search-ui-site-search-connector](https://github.com/elastic/search-ui/tree/master/packages/search-ui-site-search-connector)
+3. **Elasticsearch**: [search-ui-elasticsearch-connector](https://github.com/elastic/search-ui/tree/master/packages/search-ui-elasticsearch-connector)
 
-An example of this is the [Site Search API Connector](../search-ui-site-search-connector/README.md).
+Create your own Connector if you don't see your service in the list above.
 
-What you're effectively doing here is two things:
+Connectors need to implement a common interface that Search UI understands.
 
-1. Converting the current [Request State](#requeststate) and [Query Config](#queryconfig) into the search semantics of your particular Search API.
-2. Converting the response from your particular Search API into [Response State](#responsestate).
+An example of this is the [App Search API Connector](https://github.com/elastic/search-ui/tree/master/packages/search-ui-app-search-connector).
+
+Building a connector requires two key pieces:
+
+1. Request. Converting the current [Request State](#TODO) and [Query Config](#TODO) into the search semantics of your particular Search API.
+2. Response. Converting the response from your particular Search API into [Response State](#responsestate).
 
 #### Configuration
 
-Each Connector will need to be instantiated with its own set of properties. The only properties that Connectors
-need to have in common is an `additionalOptions` parameter.
+Each Connector will need to be instantiated with its own set of properties. 
+
+The only properties that Connectors need to have in common is an `additionalOptions` parameter.
 
 | option              | type             | required? | source                                                                                                                                                                        |
 | ------------------- | ---------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `additionalOptions` | Function(Object) | optional  | A hook that allows you to inject additional, API specific configuration. More information can be found in the [Customizing API calls - additionalOptions](#apicalls) section. |
+| `additionalOptions` | Function(Object) | optional  | A hook that allows you to inject additional, API specific configuration. More information can be found in the [Configuration: API Calls](#TODO) section. |
 
 #### Methods
 
