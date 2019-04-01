@@ -1,10 +1,9 @@
 We provide a variety of out of the box. 
 
-However, there will be cases
-where you we don't have a Component you need.
+There might be cases where we do not have the Component you need.
 
 In this case, we provide a [Higher Order Component](https://reactjs.org/docs/higher-order-components.html),
-called [withSearch](./src/withSearch.js), which gives you access to work directly with Search UI's [Context](#context).
+called [withSearch](./src/withSearch.js), which gives you access to work directly with Search UI's [Context](#TODO).
 
 This lets you create your own Components for Search UI.
 
