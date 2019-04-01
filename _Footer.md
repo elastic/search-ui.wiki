@@ -1,1 +1,1 @@
-_Be Excellent to Each Other_
+_Be Excellent to Each Other | Elastic_
