@@ -1,4 +1,4 @@
-**Thanks for using Search UI!**
+**Welcome to the Search UI Developer's Wiki!**
 
 ***
 
