@@ -1,3 +1,7 @@
+**Learn about the [Headless Core](https://github.com/elastic/search-ui/wiki/Headless-Core) concepts first!**
+
+***
+
 Search UI has three Connectors in beta:
 
 1. **Elastic App Search**: [search-ui-app-search-connector](https://github.com/elastic/search-ui/tree/master/packages/search-ui-app-search-connector)
