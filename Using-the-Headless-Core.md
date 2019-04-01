@@ -1,10 +1,10 @@
-We refer to the Headless Core conceptually in this documentation. 
+We refer to the "Headless Core" conceptually in this documentation. 
 
 The core is a separate library which can be used for any JavaScript based implementations.
 
 > [The Search UI Core](../search-ui/README.md).
 
-All of the components in this library use the the Headless Core under the hood. 
+All of the components in this library use the headless core under the hood. 
 
 You can work directly with the core if you need more than the Components offer.
 
@@ -98,6 +98,7 @@ State can be divided up into two types.
 
 1. Request State - Reflects the state of the most recent request.
 2. Result State - Result State is updated AFTER a response is received.
+3. Application State - The general state.
 
 For this reason, there are often two versions of state. For instance, `searchTerm` and `resultSearchTerm`. This can be relevant in the UI, where you might not want the search term on the page to change until AFTER a response is received, so you'd use the `resultSearchTerm` state.
 
@@ -141,7 +142,7 @@ It is updated indirectly by invoking an action which results in a new API reques
 
 ##### 3. Application State
 
-Application state is general application state.
+Application state is the general application state.
 
 | field         | type    | description                                                                                                        |
 | ------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -149,8 +150,10 @@ Application state is general application state.
 | `isLoading`   | boolean | Whether or not a search is currently being performed                                                               |
 | `wasSearched` | boolean | Has any query been performed since this driver was created? Can be useful for displaying initial states in the UI. |
 
-If you wish to work with Search UI outside of a particular [Component](#components), then you'll need to work
-directly with [The Headless Core](#core).
+## Working with the Headless Core
+
+If you wish to work with Search UI outside of a particular [Component](#components), you'll need to work
+directly with core.
 
 There's 3 ways you can do this:
 
@@ -204,6 +207,8 @@ You could also use it to add a clear filters button:
 ##### 2. `withSearch`
 
 This is typically used for creating your own Components.
+
+See [Build Your Own Component](https://github.com/elastic/search-ui/wiki/Build-Your-Own-Component).
 
 ##### 3. With `SearchConsumer`
 
