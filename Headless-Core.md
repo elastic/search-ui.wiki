@@ -1,9 +1,7 @@
-+ [Concepts](#concepts)
-+ [Application](#application)
++ [Headless Core Concepts](#headless-core-concepts)
++ [Headless Core Application](#headless-core-application)
 
-## Concepts
-
-We refer to the "Headless Core" conceptually in this documentation. 
+## Headless Core Concepts
 
 The core is a separate library which can be used for any JavaScript based implementations.
 
@@ -155,7 +153,7 @@ Application state is the general application state.
 | `isLoading`   | boolean | Whether or not a search is currently being performed                                                               |
 | `wasSearched` | boolean | Has any query been performed since this driver was created? Can be useful for displaying initial states in the UI. |
 
-## Application
+## Headless Core Application
 
 If you wish to work with Search UI outside of a particular [Component](#components), you'll work
 directly with the core.
