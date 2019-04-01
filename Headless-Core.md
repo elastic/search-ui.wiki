@@ -157,12 +157,12 @@ Application state is the general application state.
 
 ## Application
 
-If you wish to work with Search UI outside of a particular [Component](#components), you'll need to work
-directly with core.
+If you wish to work with Search UI outside of a particular [Component](#components), you'll work
+directly with the core.
 
 There's 3 ways you can do this:
 
-##### 1. The Render Prop on SearchProvider
+### 1. The Render Prop on SearchProvider
 
 When you configure `SearchProvider`, you need to provide a function as the child of the provider. 
 
@@ -209,13 +209,13 @@ You could also use it to add a clear filters button:
 </SearchProvider>
 ```
 
-##### 2. `withSearch`
+### 2. `withSearch`
 
 This is typically used for creating your own Components.
 
 See [Build Your Own Component](https://github.com/elastic/search-ui/wiki/Build-Your-Own-Component).
 
-##### 3. With `SearchConsumer`
+### 3. With `SearchConsumer`
 
 If you prefer a [Render Props](https://reactjs.org/docs/render-props.html) approach rather than
 the [Higher Order Components](https://reactjs.org/docs/higher-order-components.html) approach of `withSearch`, you can use `SearchConsumer`.
