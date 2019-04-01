@@ -3,7 +3,7 @@
 
 ## Headless Core Concepts
 
-The core is a separate library which can be used for any JavaScript based implementations.
+The core is a separate library which can be used for any JavaScript based implementation.
 
 > [The Search UI Core](../search-ui/README.md).
 
