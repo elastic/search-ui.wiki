@@ -1,3 +1,5 @@
+Learn about the _[Headless Core](https://github.com/elastic/search-ui/wiki/Headless-Core)_ concepts first!
+
 We provide a variety of out of the box. 
 
 There might be cases where we do not have the Component you need.
