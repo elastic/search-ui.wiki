@@ -11,25 +11,22 @@ This repository is maintained as a Monorepo using [Lerna](https://lernajs.io/).
 
 Lerna configuration is contained in `lerna.json`.
 
-`/packages` - Contains publishable search-ui npm packages.
-`/examples` - Contains non-publishable examples of search-ui usage. They are declared
+- `/packages` - Contains publishable search-ui npm packages.
+- `/examples` - Contains non-publishable examples of search-ui usage. They are declared
 as "packages" in `lerna.json` so that `npx lerna bootstrap` will automatically wire up the
 examples to local dependencies.
 
-Because all examples are declared as "private", when running lerna commands other than bootstrap, (like `publish` and
-`test`), the `--no-private` flag should be appended.
+Because all examples are declared as "private", when running lerna commands other than bootstrap, (like `publish` and `test`), the `--no-private` flag should be appended.
 
 Dependencies are declared in a package.json hierarchy.
 
-- / package.json - Dependencies for repo tooling, like `husky` and `lerna`.
-- /packages package.json - Common dev dependencies for all Search UI npm packages. Any dev Common dev dependencies for al that does not need to be called directly in a package level npm command
+- `/package.json` - Dependencies for repo tooling, like `husky` and `lerna`.
+- `/packages/package.json` - Common dev dependencies for all Search UI npm packages. Any dev Common dev dependencies for al that does not need to be called directly in a package level npm command
   can be declared here.
-- /packages/{package_name} package.json - Package specific dependencies.
+- /`packages/{package_name}/package.json` - Package specific dependencies.
 
 Note that we do not encourage "hoisting" dependencies through lerna. This WILL
 cause the examples applications to error out from dependency version conflicts.
-
-<a id="install"></a>
 
 ### Installing dependencies
 
