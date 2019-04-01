@@ -1,22 +1,23 @@
-We refer to the Headless Core conceptually in this documentation. Physically, it is a separate library
-which can be used for non-React implementations, [search-ui](../search-ui/README.md).
+We refer to the Headless Core conceptually in this documentation. 
 
-All of the components in this library use the the Headless Core under the hood. Using those
-out-of-the-box Components is convenient for building quick UIs, because it's all abstracted away from you; you drop them in and "they just work".
+The core is a separate library which can be used for any JavaScript based implementations.
 
-However, it's totally acceptable, and encouraged even, to work directly with the _Headless Core_ when the components we provide are not sufficient.
+> [The Search UI Core](../search-ui/README.md).
 
-The Headless Core is managed by the `SearchProvider`, which provides a "Context", which is
-comprised of "State" and "Actions"
+All of the components in this library use the the Headless Core under the hood. 
 
-- [SearchProvider](#advancedsearchprovider) - The top-level Component which manages the Headless Core and exposes
-  the Context to your application.
-- [State](#state) - The current state of your application, (so things like the current search term,
-  selected filters, etc.).
-- [Actions](#actions) - Functions that let you update the State (setSearchTerm, applyFilter, etc.).
-- [Context](#context) - A flattened object containing, as keys, all State and Actions.
+You can work directly with the core if you need more than the Components offer.
 
-That effectively looks like this:
+The Headless Core is managed by the `SearchProvider`, which provides a **"Context"**. 
+
+A **"Context"** is comprised of **"State"** and **"Actions"**:
+
+- SearchProvider: The top-level Component which manages the core and exposes the Context to your application.
+- Context: A flattened object containing, as keys, all State and Actions.
+- State: The current state of your application. Current search terms, filters, etc.
+- Actions: Functions that let you update the State: setSearchTerm, applyFilter, and so on.
+
+It looks like this:
 
 ```jsx
 <SearchProvider config={config}>
@@ -38,40 +39,28 @@ That effectively looks like this:
 </SearchProvider>
 ```
 
-Some notes :
+If you are familiar with Redux or [formik](https://github.com/jaredpalmer/formik), these follow the same pattern as State and Actions in Redux.
 
-- If you are familiar with Redux, these follow the same pattern as State and Actions in Redux.
-- Some other popular libraries, like [formik](https://github.com/jaredpalmer/formik), use a similar pattern. They provide a headless top-level Component which exposes State and Actions, and you can choose to work directly with those State and Actions, or drop in out-of-the-box Components.
-- All of our [Components](#components) work with the Context directly, so there's plenty of examples
-  of how to do this in our source code.
-
-More information on working directly with the Headless Core can be found in the
-[Working with Search UI outside of Components](#directsearchui) and [Creating your own Components](#customcomponents)
-sections.
+All the default [Components](#components) work with the Context directly. This means there are plenty of good examples in the source code!
 
 #### SearchProvider
 
-The basics of `SearchProvider` are explained in the [SearchProvider](#basicsearchprovider) section of
-the Basic Usage guide.
+The `SearchProvider` is a top-level Component which is essentially a wrapper around the core.
 
-The `SearchProvider` is a top-level Component which is essentially a wrapper around the [Headless Core](#core), and exposes the [State](#state) and [Actions](#actions) of the Headless Core in a [Context](#context).
+It exposes the [State](#state) and [Actions](#actions) of the core in a [Context](#context).
 
 Params:
 
 | name     | type     | description                                                                                                                                                                                                                                    |
 | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | config   | Object   | See the [Configuration Options](#config) section.                                                                                                                                                                                              |
-| children | function | A render prop function that accepts the [Context](#context) as a parameter. Read more about this render prop in the [Working with Search UI outside of Components](#searchproviderrenderprop) section. <br/><br/>`(context) => return <div />` |
-
-<a id="context"></a>
+| children | function | A render prop function that accepts the [Context](#context) as a parameter. <br/><br/>`(context) => return <div />` |
 
 #### Context
 
-[back](#nav)
-
 The "Context" is a flattened object containing, as keys, all [State](#state) and [Actions](#actions).
-We refer to it as "Context" because it is implemented with a
-[React Context](https://reactjs.org/docs/context.html).
+
+We refer to it as "Context" because it is implemented with a [React Context](https://reactjs.org/docs/context.html).
 
 ex.
 
@@ -88,11 +77,7 @@ ex.
 }
 ```
 
-<a id="actions"></a>
-
 #### Actions
-
-[back](#nav)
 
 | method              | params                                                                                                                                                                                     | return | description                                                                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | -------------------------------------------------------------------------- |
@@ -107,8 +92,6 @@ ex.
 | `setSort`           | `sortField` String - field to sort on<br/>`sortDirection` String - "asc" or "desc"                                                                                                         |        |                                                                            |
 | `trackClickThrough` | `documentId` String - The document ID associated with the result that was clicked<br/>`tag` - Array[String] Optional tags which can be used to categorize this click event                 |        | Report a clickthrough event, which is when a user clicks on a result link. |
 
-<a id="state"></a>
-
 #### State
 
 State can be divided up into two types.
@@ -116,18 +99,20 @@ State can be divided up into two types.
 1. Request State - Reflects the state of the most recent request.
 2. Result State - Result State is updated AFTER a response is received.
 
-For this reason, there are often two versions of state. For instance, `searchTerm` and `resultSearchTerm`. This can
-be relevant in the UI, where you might not want the search term on the page to change until AFTER a response is
-received, so you'd use the `resultSearchTerm` state.
+For this reason, there are often two versions of state. For instance, `searchTerm` and `resultSearchTerm`. This can be relevant in the UI, where you might not want the search term on the page to change until AFTER a response is received, so you'd use the `resultSearchTerm` state.
 
-##### Request State
+##### 1. Request State
 
-Reflects the state of the most recent request. It is updated at the time a request is made. Request
+Reflects the state of the most recent request. 
+
+It is updated at the time a request is made. 
+
+Request
 state can be set by:
 
 - Using actions, set `setSearchTerm`
-- The `initialState` option in [Configuration](#config)
-- The URL query string, if `trackUrlState` is enabled in [Configuration](#config)
+- The `initialState` option.
+- The URL query string, if `trackUrlState` is enabled.
 
 | option           | type                                   | required? | source                                 |
 | ---------------- | -------------------------------------- | --------- | -------------------------------------- |
@@ -138,10 +123,13 @@ state can be set by:
 | `sortDirection`  | String ["asc" \| "desc"]               | optional  | Direction to sort                      |
 | `sortField`      | String                                 | optional  | Name of field to sort on               |
 
-##### Response State
+##### 2. Response State
 
-Response State is updated AFTER an API response is received. It is not directly update-able, it
-is updated indirectly by invoking an action which results in a new API request.
+Response State is updated AFTER an API response is received. 
+
+It is not directly update-able. 
+
+It is updated indirectly by invoking an action which results in a new API request.
 
 | field              | type                                   | description                                                                                                                                                                                                                                                               |
 | ------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -151,7 +139,7 @@ is updated indirectly by invoking an action which results in a new API request.
 | `resultSearchTerm` | String                                 | As opposed the the `searchTerm` state, which is tied to the current search parameter, this is tied to the searchTerm for the current results. There will be a period of time in between when a request is started and finishes where the two pieces of state will differ. |
 | `totalResults`     | Integer                                | Total number of results found for the current query                                                                                                                                                                                                                       |
 
-##### Application State
+##### 3. Application State
 
 Application state is general application state.
 
@@ -168,9 +156,13 @@ There's 3 ways you can do this:
 
 ##### 1. The Render Prop on SearchProvider
 
-When you configure [SearchProvider](#advancedsearchprovider), you need to provide a function as the child of the provider. That function is actually a [Render Prop](https://reactjs.org/docs/render-props.html) that exposes the [Context](#context) for you to work with.
+When you configure `SearchProvider`, you need to provide a function as the child of the provider. 
 
-A good use case for that could be to render a "loading" indicator any time the application is fetching data. For example:
+That function is actually a [Render Prop](https://reactjs.org/docs/render-props.html) that exposes the Context for you to work with.
+
+A good use case for that could be to render a "loading" indicator any time the application is fetching data. 
+
+For example:
 
 ```jsx
 <SearchProvider config={config}>
@@ -186,7 +178,7 @@ A good use case for that could be to render a "loading" indicator any time the a
 </SearchProvider>
 ```
 
-You could also use it to add a clear filters button, for example:
+You could also use it to add a clear filters button:
 
 ```jsx
 <SearchProvider config={config}>
@@ -211,13 +203,12 @@ You could also use it to add a clear filters button, for example:
 
 ##### 2. `withSearch`
 
-This is typically used for creating your own Components. Read more in the [Creating your own Components](#customcomponents) section.
+This is typically used for creating your own Components.
 
 ##### 3. With `SearchConsumer`
 
 If you prefer a [Render Props](https://reactjs.org/docs/render-props.html) approach rather than
-the [Higher Order Components](https://reactjs.org/docs/higher-order-components.html) approach of `withSearch`, you can use
-`SearchConsumer`.
+the [Higher Order Components](https://reactjs.org/docs/higher-order-components.html) approach of `withSearch`, you can use `SearchConsumer`.
 
 ```jsx
 import { SearchConsumer } from "@elastic/react-search-ui";
