@@ -1,4 +1,6 @@
-## Developing Search UI
+## Contributor Guide
+
+How to build and contribute to Search UI. 
 
 ### Requirements
 
