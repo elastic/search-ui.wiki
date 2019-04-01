@@ -1,4 +1,6 @@
-Thanks for using Search UI!
+**Thanks for using Search UI!**
+
+***
 
 The wiki has four key pages:
 
