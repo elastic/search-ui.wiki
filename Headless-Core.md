@@ -5,7 +5,7 @@
 
 The core is a separate library which can be used for any JavaScript based implementation.
 
-> [The Search UI Core](../search-ui/README.md).
+> [The Search UI Core](https://github.com/elastic/search-ui/tree/master/packages/search-ui).
 
 All of the components in this library use the headless core under the hood. 
 
@@ -44,7 +44,7 @@ It looks like this:
 
 If you are familiar with Redux or [formik](https://github.com/jaredpalmer/formik), it's the same State and Actions pattern.
 
-All the default [Components](#components) work with the Context directly. This means there are plenty of good examples in the source code!
+All the default Components work with the Context directly. This means there are plenty of good examples in the source code!
 
 ### SearchProvider
 
@@ -111,8 +111,7 @@ Reflects the state of the most recent request.
 
 It is updated at the time a request is made. 
 
-Request
-state can be set by:
+Request state can be set by:
 
 - Using actions, set `setSearchTerm`
 - The `initialState` option.
@@ -137,9 +136,9 @@ It is updated indirectly by invoking an action which results in a new API reques
 
 | field              | type                                   | description                                                                                                                                                                                                                                                               |
 | ------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `facets`           | Object[[Facet](./src/types/Facet.js)]  | Will be populated if `facets` configured in [Configuration](#configs)                                                                                                                                                                                                     |
+| `facets`           | Object[[Facet](https://github.com/elastic/search-ui/blob/master/packages/react-search-ui/src/types/Facet.js)]  | Will be populated if `facets` configured in [Configuration](https://github.com/elastic/search-ui/blob/master/README.md#configuration)                                                                                                                                                                                                     |
 | `requestId`        | String                                 | A unique ID for the current search results                                                                                                                                                                                                                                |
-| `results`          | Array[[Result](./src/types/Result.js)] | An array of result items                                                                                                                                                                                                                                                  |
+| `results`          | Array[[Result](https://github.com/elastic/search-ui/blob/master/packages/react-search-ui/src/types/Result.js)] | An array of result items                                                                                                                                                                                                                                                  |
 | `resultSearchTerm` | String                                 | As opposed the the `searchTerm` state, which is tied to the current search parameter, this is tied to the searchTerm for the current results. There will be a period of time in between when a request is started and finishes where the two pieces of state will differ. |
 | `totalResults`     | Integer                                | Total number of results found for the current query                                                                                                                                                                                                                       |
 
@@ -155,7 +154,7 @@ Application state is the general application state.
 
 ## Headless Core Application
 
-If you wish to work with Search UI outside of a particular [Component](#components), you'll work
+If you wish to work with Search UI outside of a particular Component, you'll work
 directly with the core.
 
 There's 3 ways you can do this:
