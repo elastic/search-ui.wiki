@@ -16,8 +16,8 @@ An example of this is the [App Search API Connector](https://github.com/elastic/
 
 Building a connector requires two key pieces:
 
-1. Request. Converting the current [Request State](#TODO) and [Query Config](#TODO) into the search semantics of your particular Search API.
-2. Response. Converting the response from your particular Search API into [Response State](#responsestate).
+1. Request. Converting the current [Request State](https://github.com/elastic/search-ui/wiki/Headless-Core#1-request-state) and [Query Config](https://github.com/elastic/search-ui/blob/master/README.md#query-config) into the search semantics of your particular Search API.
+2. Response. Converting the response from your particular Search API into [Response State](https://github.com/elastic/search-ui/wiki/Headless-Core#2-response-state).
 
 #### Configuration
 
@@ -27,7 +27,7 @@ The only properties that Connectors need to have in common is an `additionalOpti
 
 | option              | type             | required? | source                                                                                                                                                                        |
 | ------------------- | ---------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `additionalOptions` | Function(Object) | optional  | A hook that allows you to inject additional, API specific configuration. More information can be found in the [Configuration: API Calls](#TODO) section. |
+| `additionalOptions` | Function(Object) | optional  | A hook that allows you to inject additional, API specific configuration. More information can be found in the [Configuration: API Calls](https://github.com/elastic/search-ui/blob/master/README.md#api-config) section. |
 
 #### Methods
 
@@ -37,8 +37,8 @@ The only properties that Connectors need to have in common is an `additionalOpti
 |          | - `documentId` - String                      |                                  | The id of the result that a user clicked.                                                                                                 |
 |          | - `requestId` - String                       |                                  | A unique id that ties the click to a particular search request.                                                                           |
 |          | - `tags` - Array[String]                     |                                  | Tags used for analytics.                                                                                                                  |
-| `search` | `state` - [Request State](#requeststate)     | [Response State](#responsestate) |                                                                                                                                           |
-|          | `queryConfig` - [Query Config](#queryConfig) |                                  |                                                                                                                                           |
+| `search` | `state` - [Request State](https://github.com/elastic/search-ui/wiki/Headless-Core#1-request-state)     | [Response State](https://github.com/elastic/search-ui/wiki/Headless-Core#2-response-state) |                                                                                                                                           |
+|          | `queryConfig` - [Query Config](https://github.com/elastic/search-ui/blob/master/README.md#query-config) |                                  |                                                                                                                                           |
 
 #### Errors
 
