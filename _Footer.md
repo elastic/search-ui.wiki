@@ -1,1 +1,1 @@
-_Be Excellent to Each Other | Elastic_
+Be Excellent to Each Other | [Elastic](https://elastic.co)
